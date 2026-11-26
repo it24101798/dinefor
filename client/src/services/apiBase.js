@@ -1,7 +1,10 @@
-// Local development uses Vite's same-origin proxy so phones reach the PC backend.
-// Explicit remote API endpoints and production behavior remain unchanged.
+// Phones use the Vite proxy in development. Production uses the public API
+// when no endpoint is supplied or a local development value is left in .env.
 export function resolveApiBase(configured = '', development = false) {
- const value = String(configured || '').trim().replace(/\/+$/, '');
- if (development && (!value || /^https?:\/\/(localhost|127\.0\.0\.1):5000(?:\/api)?$/i.test(value))) return '/api';
- return value || 'http://localhost:5000/api';
+  const value = String(configured || '').trim().replace(/\/+$/, '');
+  const localBackend = /^https?:\/\/(localhost|127\.0\.0\.1):5000(?:\/api)?$/i.test(value);
+  if (!value || localBackend) {
+    return development ? '/api' : 'https://api.dinefor.com/api';
+  }
+  return value;
 }
