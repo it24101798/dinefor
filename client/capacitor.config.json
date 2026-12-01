@@ -1,5 +1,16 @@
+
 {
   "appId": "com.dinefor.app",
   "appName": "DineFor",
-  "webDir": "dist"
+  "webDir": "dist",
+  "plugins": {
+    "SocialLogin": {
+      "providers": {
+        "google": true,
+        "facebook": false,
+        "apple": false,
+        "twitter": false
+      }
+    }
+  }
 }
