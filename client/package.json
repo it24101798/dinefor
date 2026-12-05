@@ -10,6 +10,7 @@
   "dependencies": {
     "@capacitor/android": "^8.6.3",
     "@capacitor/core": "^8.6.3",
+    "@capacitor/geolocation": "8.2.6",
     "@capgo/capacitor-social-login": "^8.7.13",
     "axios": "^1.7.2",
     "leaflet": "1.9.4",

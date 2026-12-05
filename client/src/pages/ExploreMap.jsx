@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
+import { locateOnAndroid } from '../mobile/native/locationAndroid.js';
 import { Link, useSearchParams } from 'react-router-dom';
 import api from '../services/api';
 import MapView from '../components/map/MapView';
@@ -51,7 +53,21 @@ export default function ExploreMap() {
     hotel._id, { matchingBuffets: [buffet], minPrice: price, count, mealLabel: buffet.category },
   ])), [data]);
 
-  function locate() {
+  async function locate() {
+    if (Capacitor.getPlatform() === 'android') {
+      if (geoStatus === 'Finding your location…') return;
+      setGeoStatus('Finding your location…');
+      try {
+        const coords = await locateOnAndroid();
+        setPosition([coords.latitude, coords.longitude]);
+        setSelected(null);
+        setView('map');
+        setGeoStatus('Map centred on your location.');
+      } catch (error) {
+        setGeoStatus(error?.message || 'Couldn’t use your location. Search for a town instead.');
+      }
+      return;
+    }
     if (!navigator.geolocation) { setGeoStatus('Location is unavailable. Search for a town instead.'); return; }
     setGeoStatus('Finding your location…');
     navigator.geolocation.getCurrentPosition(({ coords }) => {
