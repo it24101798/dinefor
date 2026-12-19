@@ -47,6 +47,7 @@ const allowedOrigins = [
   "http://localhost:5174",
   "https://dinefor.com",
   "https://www.dinefor.com",
+  "https://localhost",
   process.env.CLIENT_URL,
 ].filter(Boolean);
 
@@ -209,6 +210,7 @@ app.use("/api/site-settings", require("./routes/siteSettingRoutes"));
 app.use("/api/uploads", require("./routes/uploadRoutes"));
 app.use("/api/users", require("./routes/userRoutes"));
 app.use("/api/customer", require("./routes/customerExperienceRoutes"));
+app.use("/api/notifications", require("./routes/notificationRoutes"));
 app.use("/api/analytics", require("./routes/analyticsRoutes"));
 app.use("/api/payments", require("./routes/paymentRoutes"));
 app.use("/api/settlements", require("./routes/settlementRoutes"));
