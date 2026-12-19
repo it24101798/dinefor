@@ -3,6 +3,7 @@ import AccountLayout from "../design/AccountLayout";
 import api from "../services/api";
 import { Action, BookingCard, bookingPath, sriLankaToday } from "../bookings/bookingDisplay";
 import "../bookings/bookings.css";
+import { NativeRefresh } from "../mobile/native/NativeExperience.jsx";
 
 function bookingGroup(booking) {
   if (booking.bookingStatus === "cancelled") return "Cancelled";
@@ -17,15 +18,17 @@ export default function MyBookings() {
   const [tab, setTab] = useState("Upcoming");
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
+  const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
     setError("");
+    setRefreshing(true);
     api.get("/bookings/customer-bookings", { signal: controller.signal })
-      .then(({ data }) => setBookings(Array.isArray(data) ? data : []))
+      .then(({ data }) => { if (!controller.signal.aborted) setBookings(Array.isArray(data) ? data : []); })
       .catch(() => {
         if (!controller.signal.aborted) setError("We couldn’t load your bookings.");
-      });
+      }).finally(() => { if (!controller.signal.aborted) setRefreshing(false); });
     return () => controller.abort();
   }, [attempt]);
 
@@ -38,6 +41,7 @@ export default function MyBookings() {
   if (tab !== "Upcoming") filtered.reverse();
 
   return <AccountLayout className="df10-account df10-list" title="My bookings" description="View and manage your buffet reservations.">
+    <NativeRefresh busy={refreshing || (!bookings && !error)} onRefresh={() => setAttempt(value => value + 1)} label="Refresh bookings" />
     <div className="df10-tabs" role="group" aria-label="Filter bookings">
       {["Upcoming", "Past", "Cancelled"].map(label => <button type="button" key={label} aria-pressed={tab === label} onClick={() => setTab(label)}>
         {label}{label === "Upcoming" && bookings ? ` (${counts.Upcoming || 0})` : ""}

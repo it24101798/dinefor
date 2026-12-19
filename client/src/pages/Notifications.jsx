@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import AccountLayout from "../design/AccountLayout";
 import api from "../services/api";
+import { Capacitor } from "@capacitor/core";
 
 const iconByType = {
   booking: "event_available",
@@ -135,6 +136,11 @@ export default function Notifications() {
           </div>
 
           <div className="flex flex-wrap gap-2">
+            {Capacitor.getPlatform() === "android" && (
+              <button type="button" onClick={load} disabled={loading} className="btn-outline">
+                {loading ? "Refreshing…" : "Refresh updates"}
+              </button>
+            )}
             <button
               type="button"
               onClick={markAllRead}

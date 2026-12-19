@@ -8,6 +8,7 @@ import DiscoveryCard from './DiscoveryCard';
 import { CityOptions, FilterDialog, FilterFields } from './Filters';
 import { mealLabel, meals, readFilters, searchParamsFor } from './query';
 import './discovery.css';
+import { NativeRefresh } from '../mobile/native/NativeExperience.jsx';
 
 const clean = () => readFilters(new URLSearchParams());
 const labels = { location: 'Location', meal: 'Meal', minPrice: 'Min LKR', maxPrice: 'Max LKR', minRating: 'Rating', diet: 'Dietary', amenities: 'Amenities', date: 'Date', guests: 'Guests', query: 'Search' };
@@ -91,6 +92,7 @@ export default function Discovery({ listings = false }) {
             <button type="button" aria-haspopup="dialog" ref={filterButton} onClick={() => { setDraft(applied); setShowFilters(true); }}>Filters</button>
             <Link to={`/explore-map?${signature}`}><ShellIcon name="pin" />Map<span className="df-map-link-extra"> view</span></Link>
           </div>
+          <NativeRefresh busy={!result && !error} onRefresh={() => setAttempt(count => count + 1)} label="Refresh buffets" />
           {result && <p className="df-discover-note" aria-live="polite">{total} {total === 1 ? 'buffet' : 'buffets'}{applied.date || applied.guests ? ' · Confirm availability on the buffet page' : ''}</p>}
           <ResultsState loading={!result && !error} error={error} retry={() => setAttempt(count => count + 1)} empty={Boolean(result && !total)} reset={() => apply(clean())} />
           {result && <div className="df-discover-grid">{result.data.map(buffet => <DiscoveryCard key={buffet._id} buffet={buffet} date={applied.date} guests={applied.guests} />)}</div>}

@@ -7,6 +7,7 @@ import AccountLayout from "../design/AccountLayout";
 import SkeletonCard from "../components/shared/SkeletonCard";
 import { Action } from "../bookings/bookingDisplay";
 import "../bookings/bookings.css";
+import { NativeRefresh } from "../mobile/native/NativeExperience.jsx";
 
 
 const formatDate = (value) => {
@@ -533,6 +534,7 @@ function CustomerDashboard() {
   if (loading) return <AccountLayout title="Your dining, at a glance."><div role="status" aria-label="Loading your account">{renderLoadingSkeleton()}</div></AccountLayout>;
 
   return <AccountLayout className="rf-overview df10-account df10-overview" title="Your DineFor account" description="Manage your bookings, preferences and security.">
+    <NativeRefresh busy={loading} onRefresh={fetchDashboard} label="Refresh account" />
     {renderMessage()}
     <section className="df10-card df10-profile" aria-label="Guest profile">
       <Icon name="account_circle" />

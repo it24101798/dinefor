@@ -1,0 +1,51 @@
+/* Bundle 08A: Android Capacitor only. Never activates in a web browser. */
+html.df-native-android { overscroll-behavior-y: none; }
+html.df-native-android body { overscroll-behavior-y: none; }
+.df-native-android .df-native-offline {
+  position: fixed; z-index: 160; left: 12px; right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  border: 1px solid #b8ded4; border-radius: 14px; padding: 12px 14px;
+  background: #effaf6; color: #123e38; box-shadow: 0 4px 22px #073f4522;
+  display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 4px 10px;
+  font-size: 13px; align-items: center;
+}
+.df-native-android body.df-mobile-nav-present .df-native-offline { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+.df-native-android .df-native-offline strong { font-size: 14px; }
+.df-native-android .df-native-offline span { grid-column: 1; }
+.df-native-android .df-native-offline button { grid-column: 2; grid-row: 1 / 3; min-height: 44px; padding: 6px 10px; border-radius: 10px; background: #006b63; color: white; font-weight: 700; }
+.df-native-android.df-native-keyboard .df-native-offline { display: none; }
+.df-native-android .df-native-refresh { display: flex; align-items: center; justify-content: flex-end; margin: 8px 0 12px; }
+.df-native-android .df-native-refresh button { min-height: 44px; padding: 8px 14px; border: 1px solid #c5e0d8; background: #f0faf6; color: #006b63; border-radius: 12px; font-size: 13px; font-weight: 700; }
+.df-native-android .df-native-refresh button:disabled { opacity: .65; }
+.df-native-android .df-native-refresh button span { font-size: 19px; line-height: 1; vertical-align: middle; }
+.df-native-android .df-native-pull { position: fixed; top: calc(72px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%); z-index: 155; white-space: nowrap; padding: 9px 16px; border-radius: 24px; background: #006b63; color: white; font-size: 13px; pointer-events: none; }
+@media(max-width:767px) {
+  /* The original account artwork was absolutely positioned over the heading. */
+  html.df-native-android .df-app .rf-account .rf-account-banner {
+    display: grid !important; grid-template-columns: minmax(0, 1fr) clamp(62px, 23vw, 108px) !important;
+    align-items: center !important; gap: 10px !important; padding: 16px 14px 0 !important;
+    min-height: 128px !important; isolation: isolate;
+  }
+  html.df-native-android .df-app .rf-account .rf-account-banner > div {
+    grid-column: 1; position: relative; width: 100% !important; max-width: none !important; min-width: 0; padding-bottom: 16px; z-index: 2;
+  }
+  html.df-native-android .df-app .rf-account .rf-account-banner h1 { width: auto !important; max-width: none !important; font-size: clamp(21px, 5.8vw, 29px) !important; line-height: 1.13 !important; letter-spacing: -.035em !important; overflow-wrap: anywhere; }
+  html.df-native-android .df-app .rf-account .rf-account-banner p:not(.rf-eyebrow) { width: auto !important; max-width: none !important; font-size: 12px !important; line-height: 1.5 !important; }
+  html.df-native-android .df-app .rf-account .rf-account-banner > :is(.df-crew-art, img) {
+    grid-column: 2; grid-row: 1; position: relative !important; inset: auto !important; align-self: end; justify-self: center; width: 100% !important; height: auto !important; max-height: none !important; aspect-ratio: 2 / 3; margin: 0 !important; opacity: 1 !important; z-index: 1;
+  }
+  html.df-native-android .df-app .rf-account .rf-account-banner > .rf-ribbon { position: absolute !important; pointer-events: none; z-index: 0; }
+  html.df-native-android .df-app .rf-overview-columns { grid-template-columns: minmax(0, 1fr) !important; }
+  html.df-native-android .df-app .df10-profile > div { min-width: 0; flex: 1 1 160px; overflow-wrap: anywhere; }
+  html.df-native-android .df-app .df10-profile-links .df10-action { min-height: 48px; }
+  html.df-native-android .df-app .df07-content { padding: 18px 16px !important; gap: 14px; }
+  html.df-native-android .df-app .df07-hero { height: clamp(105px, 34vw, 150px); }
+  html.df-native-android .df-app .df07-hero img { height: 100%; }
+  html.df-native-android .df-app .df07-form input:not([type=checkbox]) { min-height: 48px; }
+  html.df-native-android .df-app .df07-form button[type=submit] { min-height: 48px; }
+  html.df-native-android .df-app .df07-help { margin-bottom: 20px; }
+  html.df-native-android .df-app .df-mobile-bottom-link { min-width: 0; }
+  html.df-native-android.df-native-keyboard .df-app .df-mobile-bottom-nav { display: none !important; }
+  html.df-native-android.df-native-keyboard .df-app .df07 { padding-bottom: 28px !important; }
+  html.df-native-android.df-native-keyboard body.df-mobile-nav-present .df-app main { padding-bottom: 24px !important; }
+}
