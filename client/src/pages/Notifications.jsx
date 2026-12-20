@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import AccountLayout from "../design/AccountLayout";
 import api from "../services/api";
+import PushTestPanel from "../mobile/native/PushTestPanel.jsx";
 import { Capacitor } from "@capacitor/core";
 
 const iconByType = {
@@ -124,6 +125,7 @@ export default function Notifications() {
   return (
     <AccountLayout className="rf-notifications" title="Every update, in one place." description="Booking confirmations, dining reminders and news for your next visit.">
       <div className="rf-notifications-body">
+        <PushTestPanel />
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <p className="rf-eyebrow">YOUR DINING UPDATES</p>
