@@ -49,7 +49,7 @@ const normalizeResponseData = (data) => {
     return data.map(normalizeResponseData);
   }
 
-  if (data && typeof data === "object") {
+  if (data && typeof data === "object" && Object.getPrototypeOf(data) === Object.prototype) {
     return Object.fromEntries(
       Object.entries(data).map(([key, value]) => [
         key,
